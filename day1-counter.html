@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Day 1 - Web Basics</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 80px;
+    }
+    .box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      margin: auto;
+    }
+    button {
+      background: #38bdf8;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Focus Streak</h1>
+    <h2 id="count">0</h2>
+    <button onclick="increaseCount()">+1 Complete</button>
+    <button onclick="decreaseCount()">-1 Back</button>
+    <button onclick="resetCount()">Reset</button>
+    <button onclick="bonusCount()">+5 Bonus</button>
+  </div>
+
+  <script>
+      let number = 0;
+      function updateColor(){
+          if(number >= 10){
+              document.getElementById("count").style.color = "green";
+          }else{
+              document.getElementById("count").style.color = "white";
+          }
+        }
+        function increaseCount() {
+            number = number + 1;
+            document.getElementById("count").innerText = number;
+            updateColor();
+        }
+        
+        function decreaseCount() {
+            if(number > 0){
+                number = number - 1;
+                document.getElementById("count").innerText = number;
+                updateColor();
+            }
+        }
+        
+        function resetCount() {
+            number = 0;
+            document.getElementById("count").innerText = number;
+            updateColor();
+        }
+        
+        function bonusCount() {
+            number = number + 5;
+            document.getElementById("count").innerText = number;
+            updateColor();
+    }
+  </script>
+
+</body>
+</html>
