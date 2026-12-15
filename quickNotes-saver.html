@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Note Saver | @buildwithkismat</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1a284a, #090d16);
+      color: #dcecec;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #main-section {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 24px;
+      padding: 35px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(15px);
+    }
+
+    #upper-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    #upper-section h1 {
+      font-size: 2.3rem;
+      background: linear-gradient(90deg, #f8b687, #0ab3f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    #form-section {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+    }
+
+    #input-section {
+      padding: 15px 18px;
+      border-radius: 12px;
+      flex: 1;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #input-section:focus {
+      border-color: #38bdf8;
+    }
+
+    #submit {
+      border-radius: 12px;
+      padding: 15px 24px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    #submit:hover {
+      transform: translateY(-2px);
+    }
+
+    #notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-item {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 20px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .delete-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    @media (max-width: 550px) {
+      #form-section {
+        flex-direction: column;
+      }
+      #submit {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main id="main-section">
+    <div id="upper-section">
+      <h1>📝 Quick Notes Saver</h1>
+      <form id="form-section">
+        <input type="text" id="input-section" placeholder="Write a quick note here..." required>
+        <button id="submit" type="submit">+ Add Note</button>
+      </form>
+    </div>
+
+    <ul id="notes-list"></ul>
+  </main>
+
+  <script>
+    const form = document.getElementById("form-section");
+    const input = document.getElementById("input-section");
+    const notesList = document.getElementById("notes-list");
+
+    // 1. Purane notes localStorage se load karna (khali ho to empty array [])
+    let tasks = JSON.parse(localStorage.getItem("kismat_tasks")) || [];
+
+    // 2. Notes ko localStorage me permanent save karna
+    function saveToTasks() {
+      localStorage.setItem("kismat_tasks", JSON.stringify(tasks));
+    }
+
+    // 3. Notes ko screen par dikhana (.map + .join)
+    function renderNotes() {
+      notesList.innerHTML = tasks.map((task, index) => `
+        <li class="note-item">
+          <span>${task}</span>
+          <button class="delete-btn" onclick="deleteNote(${index})">Delete</button>
+        </li>
+      `).join("");
+    }
+
+    // 4. Naya note jodna (.push)
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (text === "") return;
+
+      tasks.push(text);
+      saveToTasks();
+      renderNotes();
+      form.reset();
+    });
+
+    // 5. Note delete karna (.filter)
+    function deleteNote(index) {
+      tasks = tasks.filter((item, i) => i !== index);
+      saveToTasks();
+      renderNotes();
+    }
+
+    // 6. Page khulte hi purane notes dikhana
+    renderNotes();
+  </script>
+
+</body>
+</html>
