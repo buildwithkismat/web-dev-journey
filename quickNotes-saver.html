@@ -37,7 +37,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 25px;
+      gap: 20px;
       margin-bottom: 30px;
     }
 
@@ -47,6 +47,15 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-align: center;
+    }
+
+    .counter-badge {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.9rem;
     }
 
     #form-section {
@@ -119,6 +128,42 @@
       color: white;
     }
 
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    #clear-all {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #clear-all:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    #undo {
+      background: rgba(68, 239, 79, 0.15);
+      color: #71f8b7;
+      border: 1px solid rgba(70, 242, 72, 0.3);
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #undo:hover {
+      background: #10b981;
+      color: white;
+    }
+
     @media (max-width: 550px) {
       #form-section {
         flex-direction: column;
@@ -134,29 +179,38 @@
   <main id="main-section">
     <div id="upper-section">
       <h1>📝 Quick Notes Saver</h1>
+      <p class="counter-badge">Total Notes: <strong id="note-count">0</strong></p>
       <form id="form-section">
         <input type="text" id="input-section" placeholder="Write a quick note here..." required>
         <button id="submit" type="submit">+ Add Note</button>
       </form>
     </div>
-
+    
     <ul id="notes-list"></ul>
+
+    <div class="action-buttons">
+      <button id="clear-all">Clear All</button>
+      <button id="undo">Undo Last Action</button>
+    </div>
   </main>
 
   <script>
     const form = document.getElementById("form-section");
     const input = document.getElementById("input-section");
     const notesList = document.getElementById("notes-list");
-
-    // 1. Purane notes localStorage se load karna (khali ho to empty array [])
+    const clearAll = document.getElementById("clear-all");
+    const undos = document.getElementById("undo");
+    
+    // 1. Purane notes localStorage se load karna
     let tasks = JSON.parse(localStorage.getItem("kismat_tasks")) || [];
+    let backupTasks = [];
 
     // 2. Notes ko localStorage me permanent save karna
     function saveToTasks() {
       localStorage.setItem("kismat_tasks", JSON.stringify(tasks));
     }
 
-    // 3. Notes ko screen par dikhana (.map + .join)
+    // 3. Notes ko screen par dikhana + Counter aur Buttons control karna
     function renderNotes() {
       notesList.innerHTML = tasks.map((task, index) => `
         <li class="note-item">
@@ -164,28 +218,65 @@
           <button class="delete-btn" onclick="deleteNote(${index})">Delete</button>
         </li>
       `).join("");
+
+      document.getElementById("note-count").innerText = tasks.length;
+
+      // Conditional UI: Jab zaroorat ho tabhi buttons dikhao
+      clearAll.style.display = tasks.length > 0 ? "inline-block" : "none";
+      undos.style.display = backupTasks.length > 0 ? "inline-block" : "none";
     }
 
-    // 4. Naya note jodna (.push)
+    // 4. Naya note jodna
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const text = input.value.trim();
       if (text === "") return;
 
       tasks.push(text);
+      backupTasks = []; // Naya note jodne par purana undo clear
       saveToTasks();
       renderNotes();
       form.reset();
     });
 
-    // 5. Note delete karna (.filter)
+    // 5. Single note delete karna
     function deleteNote(index) {
+      backupTasks = [...tasks];
       tasks = tasks.filter((item, i) => i !== index);
       saveToTasks();
+      startUndoTimer();
       renderNotes();
     }
+    
+    // 6. Saare notes ek sath clear karna
+    clearAll.addEventListener('click', () => {
+      backupTasks = [...tasks];
+      tasks = [];
+      saveToTasks();
+      startUndoTimer();
+      renderNotes();
+    });
 
-    // 6. Page khulte hi purane notes dikhana
+    // 7. Pichla action undo karna
+    undos.addEventListener('click', () => {
+      if (backupTasks.length === 0) return;
+      tasks = [...backupTasks];
+      backupTasks = [];
+      saveToTasks();
+      renderNotes();
+    });
+
+    let undoTimer;
+
+function startUndoTimer() {
+  clearTimeout(undoTimer); // Purana timer ho to roko
+  undoTimer = setTimeout(() => {
+    backupTasks = [];      // 10 second baad backup hamesha ke liye saaf!
+    renderNotes();         // Undo button apne aap gayab!
+  }, 10000);               // 10000 milliseconds = 10 seconds
+}
+
+    // 8. Page khulte hi pehli baar render karna
     renderNotes();
   </script>
 
