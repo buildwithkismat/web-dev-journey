@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker | @buildwithkismat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #1f050d);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f8fafc;
+    }
+
+    #main-section {
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      padding: 35px;
+      background: rgba(24, 16, 20, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(15px);
+      max-width: 720px;
+      width: 100%;
+    }
+
+    #first-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      background: linear-gradient(90deg, #fb7185, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .total-box {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fda4af;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .total-box span {
+      color: #ffffff;
+      font-size: 1.3rem;
+    }
+
+    .count-box {
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fdba74;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-box span {
+      color: #ffffff;
+      font-size: 1.3rem;
+    }
+
+    #form-section {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    #expense, #amount {
+      background: #271a1f;
+      border: 1px solid #4c2631;
+      color: white;
+      padding: 14px 16px;
+      border-radius: 12px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    #expense {
+      flex: 2;
+    }
+
+    #amount {
+      flex: 1;
+      text-align: center;
+    }
+
+    #expense:focus, #amount:focus {
+      border-color: #fb7185;
+    }
+
+    #expButton {
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #e11d48, #f97316);
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #expButton:hover {
+      transform: translateY(-2px);
+    }
+
+    #expense-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expense-li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      border-radius: 12px;
+    }
+
+    .expense-amount {
+      font-weight: bold;
+      color: #fda4af;
+      margin-right: 15px;
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .delete-btn:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    #clearAll {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #clearAll:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    #undos {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #undos:hover {
+      background: #10b981;
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      #main-section {
+        padding: 22px 16px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .stats-row, #form-section {
+        flex-direction: column;
+      }
+      .total-box, .count-box, #expButton {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main id="main-section">
+    <div id="first-section">
+      <h1>💸 Kismat's Expense Tracker</h1>
+
+      <div class="stats-row">
+        <p class="total-box">TOTAL SPENT: <span>₹<span id="total-amount">0</span></span></p>
+        <p class="count-box">TOTAL EXPENSES: <span id="expense-count">0</span></p>
+      </div>
+
+      <form id="form-section">
+        <input id="expense" type="text" placeholder="Expense Name (e.g. Chai)" required>
+        <input id="amount" type="number" min="1" placeholder="Amount (₹)" required>
+        <button id="expButton" type="submit">+ Add Expense</button>
+      </form>
+    </div>
+
+    <ul id="expense-list"></ul>
+
+    <div class="action-bar">
+      <button id="clearAll">Clear All</button>
+      <button id="undos">Undo Last Action (10s)</button>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("form-section");
+    const expenseInp = document.getElementById("expense");
+    const amountInp = document.getElementById("amount");
+    const clearAllBtn = document.getElementById("clearAll");
+    const undoBtn = document.getElementById("undos");
+    const expenseList = document.getElementById("expense-list");
+
+    let kharcha = JSON.parse(localStorage.getItem("kismat_expense_v2")) || [];
+    let backupTasks = [];
+    let undoTimer;
+
+    function saveToStorage() {
+      localStorage.setItem("kismat_expense_v2", JSON.stringify(kharcha));
+    }
+
+    function startUndoTimer() {
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        backupTasks = [];
+        renderExpense();
+      }, 10000);
+    }
+
+    function renderExpense() {
+      expenseList.innerHTML = kharcha.map((item, index) => `
+        <li class="expense-li">
+          <span>${item.title}</span>
+          <div>
+            <span class="expense-amount">₹${item.amount}</span>
+            <button class="delete-btn" onclick="deleteExpense(${index})">Delete</button>
+          </div>
+        </li>
+      `).join("");
+
+      let total = 0;
+      kharcha.forEach(item => {
+        total += Number(item.amount);
+      });
+
+      document.getElementById("total-amount").innerText = total;
+      document.getElementById("expense-count").innerText = kharcha.length;
+
+      clearAllBtn.style.display = kharcha.length > 0 ? "inline-block" : "none";
+      undoBtn.style.display = backupTasks.length > 0 ? "inline-block" : "none";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = expenseInp.value.trim();
+      const amt = Number(amountInp.value);
+
+      if (text === "" || amt <= 0) return;
+
+      kharcha.push({ title: text, amount: amt });
+      backupTasks = [];
+      saveToStorage();
+      renderExpense();
+      form.reset();
+    });
+
+    function deleteExpense(index) {
+      backupTasks = [...kharcha];
+      kharcha = kharcha.filter((item, i) => i !== index);
+      saveToStorage();
+      startUndoTimer();
+      renderExpense();
+    }
+
+    clearAllBtn.addEventListener("click", () => {
+      backupTasks = [...kharcha];
+      kharcha = [];
+      saveToStorage();
+      startUndoTimer();
+      renderExpense();
+    });
+
+    undoBtn.addEventListener("click", () => {
+      if (backupTasks.length === 0) return;
+      kharcha = [...backupTasks];
+      backupTasks = [];
+      saveToStorage();
+      renderExpense();
+    });
+
+    renderExpense();
+  </script>
+
+</body>
+</html>
