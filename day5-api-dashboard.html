@@ -1,248 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live User Directory | @buildwithkismat</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live User Directory | @buildwithkismat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
 
-    body {
-      background: radial-gradient(circle at top, #271507, #090604);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 24px;
-      color: #f8fafc;
-    }
+        body {
+            background: radial-gradient(circle at top, #271507, #090604);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+            color: #f8fafc;
+        }
 
-    #main-section {
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      max-width: 1240px;
-      width: 100%;
-      padding: 28px 32px;
-      background: rgba(28, 18, 11, 0.88);
-      border-radius: 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(15px);
-    }
+        #main-section {
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            max-width: 1240px;
+            width: 100%;
+            padding: 28px 32px;
+            background: rgba(28, 18, 11, 0.88);
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+        }
 
-    #first-section {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid rgba(245, 158, 11, 0.18);
-    }
+        #first-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.18);
+        }
 
-    .header-left {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-    h1 {
-      font-size: 1.75rem;
-      background: linear-gradient(90deg, #fbbf24, #f97316);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+        h1 {
+            font-size: 1.75rem;
+            background: linear-gradient(90deg, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    #status {
-      color: #fcd34d;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+        #status {
+            color: #fcd34d;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
 
-    #form-section {
-      display: flex;
-      gap: 12px;
-      flex: 1;
-      max-width: 520px;
-    }
+        #form-section {
+            display: flex;
+            gap: 12px;
+            flex: 1;
+            max-width: 640px;
+        }
 
-    #search-bar {
-      padding: 12px 16px;
-      border-radius: 12px;
-      flex: 1;
-      outline: none;
-      font-size: 0.95rem;
-      background: #1f140c;
-      border: 1px solid #452915;
-      color: #f8fafc;
-    }
+        #search-bar {
+            padding: 12px 16px;
+            border-radius: 12px;
+            flex: 1;
+            outline: none;
+            font-size: 0.95rem;
+            background: #1f140c;
+            border: 1px solid #452915;
+            color: #f8fafc;
+        }
 
-    #search-bar:focus {
-      border-color: #f59e0b;
-    }
+        #search-bar:focus {
+            border-color: #f59e0b;
+        }
 
-    #refresh-btn {
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #d97706, #ea580c);
-      border: none;
-      color: white;
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.2s ease;
-    }
+        #refresh-btn {
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #d97706, #ea580c);
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease;
+        }
+        #sort-btn {
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #d97706, #ea580c);
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease;
+        }
 
-    #refresh-btn:hover {
-      transform: translateY(-2px);
-    }
+        #refresh-btn:hover {
+            transform: translateY(-2px);
+        }
+        #sort-btn:hover {
+            transform: translateY(-2px);
+        }
 
-    #user-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
+        #user-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
 
-    .user-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(245, 158, 11, 0.2);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
+        .user-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
 
-    .user-card:hover {
-      transform: translateY(-3px);
-      border-color: #f59e0b;
-    }
+        .user-card:hover {
+            transform: translateY(-3px);
+            border-color: #f59e0b;
+        }
 
-    .user-card h3 {
-      color: #fbbf24;
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
+        .user-card h3 {
+            color: #fbbf24;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
 
-    .user-card p {
-      color: #cbd5e1;
-      font-size: 0.85rem;
-      word-break: break-word;
-    }
+        .user-card p {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
 
-    .empty-msg {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 30px;
-      color: #fca5a5;
-      font-size: 1.05rem;
-      background: rgba(239, 68, 68, 0.08);
-      border: 1px dashed rgba(239, 68, 68, 0.3);
-      border-radius: 12px;
-    }
+        .empty-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 30px;
+            color: #fca5a5;
+            font-size: 1.05rem;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px dashed rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+        }
 
-    @media (max-width: 1024px) {
-      #user-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+        @media (max-width: 1024px) {
+            #user-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-    @media (max-width: 600px) {
-      #main-section {
-        padding: 20px 16px;
-      }
-      #first-section {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      #form-section {
-        flex-direction: column;
-        max-width: 100%;
-      }
-      #user-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        @media (max-width: 600px) {
+            #main-section {
+                padding: 20px 16px;
+            }
+
+            #first-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            #form-section {
+                flex-direction: column;
+                max-width: 100%;
+            }
+
+            #user-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-  <main id="main-section">
-    <div id="first-section">
-      <div class="header-left">
-        <h1>🌐 Live User Directory (API)</h1>
-        <p id="status">Status: Initializing...</p>
-      </div>
-      <form id="form-section" onsubmit="return false;">
-        <input id="search-bar" type="text" placeholder="🔍 Search user by name or city...">
-        <button id="refresh-btn" type="button">🔄 Refresh</button>
-      </form>
-    </div>
-
-    <div id="user-grid"></div>
-  </main>
-
-  <script>
-    let allUsers = [];
-    const statusText = document.getElementById("status");
-    const userGrid = document.getElementById("user-grid");
-    const searchBox = document.getElementById("search-bar");
-    const refreshBtn = document.getElementById("refresh-btn");
-
-    function renderUsers(usersList) {
-      if (usersList.length === 0) {
-        userGrid.innerHTML = `<div class="empty-msg">No user found matching your search! 🔍</div>`;
-        return;
-      }
-
-      userGrid.innerHTML = usersList.map((user, index) => `
-        <div class="user-card">
-          <h3>${index + 1}. ${user.name}</h3>
-          <p>📧 ${user.email}</p>
-          <p>📍 ${user.address.city}</p>
-          <p>🏢 ${user.company.name}</p>
+    <main id="main-section">
+        <div id="first-section">
+            <div class="header-left">
+                <h1>🌐 Live User Directory (API)</h1>
+                <p id="status">Status: Initializing...</p>
+            </div>
+            <form id="form-section" onsubmit="return false;">
+                <input id="search-bar" type="text" placeholder="🔍 Search user by name or city...">
+                <button id="refresh-btn" type="button">🔄 Refresh</button>
+                <button id="sort-btn" type="button">🔤 Sort A–Z</button>
+            </form>
         </div>
-      `).join("");
-    }
 
-    searchBox.addEventListener("input", () => {
-      const query = searchBox.value.toLowerCase().trim();
-      const filtered = allUsers.filter(user =>
-        user.name.toLowerCase().includes(query) ||
-        user.address.city.toLowerCase().includes(query)
-      );
-      renderUsers(filtered);
-    });
+        <div id="user-grid"></div>
+    </main>
 
-    async function fetchUsers() {
-      try {
-        statusText.innerText = "Status: Loading live users... ⏳";
-        const url = "https://jsonplaceholder" + ".typicode" + ".com/users";
-        const res = await fetch(url);
-        const data = await res.json();
+    <script>
+        let allUsers = [];
+        const statusText = document.getElementById("status");
+        const userGrid = document.getElementById("user-grid");
+        const searchBox = document.getElementById("search-bar");
+        const refreshBtn = document.getElementById("refresh-btn");
+        const sortBtn = document.getElementById("sort-btn");
 
-        allUsers = data;
-        statusText.innerText = `Status: ${allUsers.length} Users Loaded ✅`;
-        renderUsers(allUsers);
-      } catch (err) {
-        statusText.innerText = "Status: Failed to load data (Check Internet) ❌";
-      }
-    }
+        function renderUsers(usersList) {
+            if (usersList.length === 0) {
+                userGrid.innerHTML = `<div class="empty-msg">No user found matching your search! 🔍</div>`;
+                return;
+            }
+            
+            
+            
+            userGrid.innerHTML = usersList.map((user, index) => `
+            <div class="user-card">
+                <h3>${index + 1}. ${user.name}</h3>
+                <p>📧 ${user.email}</p>
+                <p>📍 ${user.address.city}</p>
+                <p>🏢 ${user.company.name}</p>
+                </div>
+                `).join("");
+            }
 
-    refreshBtn.addEventListener("click", () => {
-      searchBox.value = "";
-      fetchUsers();
-    });
+            sortBtn.addEventListener("click", () => {
+                const sorted = [...allUsers].sort((a, b) => a.name.localeCompare(b.name));
+                
+                renderUsers(sorted);
+            })
+            
+        searchBox.addEventListener("input", () => {
+            const query = searchBox.value.toLowerCase().trim();
+            const filtered = allUsers.filter(user =>
+                user.name.toLowerCase().includes(query) ||
+                user.address.city.toLowerCase().includes(query)
+            );
+            renderUsers(filtered);
+        });
 
-    fetchUsers();
-  </script>
+        async function fetchUsers() {
+            try {
+                statusText.innerText = "Status: Loading live users... ⏳";
+                const url = "https://jsonplaceholder" + ".typicode" + ".com/users";
+                const res = await fetch(url);
+                const data = await res.json();
+
+                allUsers = data;
+                statusText.innerText = `Status: ${allUsers.length} Users Loaded ✅`;
+                renderUsers(allUsers);
+            } catch (err) {
+                statusText.innerText = "Status: Failed to load data (Check Internet) ❌";
+            }
+        }
+
+        refreshBtn.addEventListener("click", () => {
+            searchBox.value = "";
+            fetchUsers();
+        });
+
+        fetchUsers();
+    </script>
 
 </body>
+
 </html>
